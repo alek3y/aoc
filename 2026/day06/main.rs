@@ -193,6 +193,10 @@ fn mirror_grid(grid: &Vec<Vec<i32>>) -> Vec<Vec<i32>> {
 	mirrored
 }
 
+// TODO:
+// Sometimes either arbitrarily_oriented_grid or a rotated grid flip the direction
+// of the nodes in side *except for* the corners (i.e. the constructed grid is wrong)
+// which prevents this algorithm from finding the correct orientation
 fn part2(light: i32, coordinates: &HashMap<i32, (isize, isize)>, lights: &HashMap<i32, HashSet<i32>>) -> Option<(isize, isize)> {
 	let mut grids = Vec::new();
 	let arbitrarily_oriented_grid = find_grid(lights);
